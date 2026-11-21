@@ -47,8 +47,6 @@ def save_state(state: dict):
 
 
 def select_matching_option(select_locator, target_text: str):
-    """Selects an option matching target_text (case-insensitive) after options load."""
-    select_locator.wait_for(state="visible", timeout=20000)
     options = select_locator.locator("option").all_inner_texts()
     target_lower = target_text.strip().lower()
 
@@ -57,35 +55,35 @@ def select_matching_option(select_locator, target_text: str):
             select_locator.select_option(label=opt)
             return opt
 
-    raise ValueError(f"Could not find '{target_text}' in dropdown options: {options}")
+    raise ValueError(f"Could not find '{target_text}' in options: {options}")
 
 
 def scrape_course(page, course_name: str) -> dict:
     page.goto(URL, wait_until="networkidle", timeout=60000)
     selects = page.locator("select")
 
-    # 1. Select Region -> triggers postback to load POUs
+    # 1. Select Region -> wait for Pou dropdown to populate
     select_matching_option(selects.nth(0), TARGET_REGION)
     page.wait_for_function(
         "document.querySelectorAll('select')[1]?.options.length > 1",
         timeout=20000,
     )
 
-    # 2. Select POU -> triggers postback to load Courses
+    # 2. Select Pou
     matched_pou = select_matching_option(selects.nth(1), TARGET_POU)
-    page.wait_for_function(
-        "document.querySelectorAll('select')[2]?.options.length > 1",
-        timeout=20000,
-    )
+    page.wait_for_load_state("networkidle", timeout=20000)
 
-    # 3. Select Course -> triggers postback to load batch table
+    # 3. Select Course
     matched_course = select_matching_option(selects.nth(2), course_name)
+
+    # 4. Click the green "Get List" button
+    page.locator("input[value='Get List'], button:has-text('Get List')").first.click()
     page.wait_for_load_state("networkidle", timeout=20000)
 
     results = {}
     for row in page.locator("table tr").all():
         cells = [c.inner_text().strip() for c in row.locator("td").all()]
-        if len(cells) >= 4 and cells[0]:
+        if len(cells) >= 4 and cells[0] and "batch" not in cells[0].lower():
             batch_id = cells[0]
             seats = 0
             for cell in reversed(cells):
@@ -107,6 +105,7 @@ def main():
     previous = load_state()
     current_all = {}
     alerts = []
+    errors = []
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -124,6 +123,7 @@ def main():
                 current_all.update(batches)
             except Exception as exc:
                 print(f"[WARN] Failed scraping {course}: {exc}")
+                errors.append(f"{course}: {exc}")
 
         browser.close()
 
@@ -145,6 +145,12 @@ def main():
         for i in range(0, len(alerts), 6):
             body = "\n\n".join(alerts[i : i + 6])
             send_telegram(header + body + footer)
+    elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        err_text = f"\n\n⚠️ Errors:\n<code>{'; '.join(errors)}</code>" if errors else ""
+        send_telegram(
+            f"ℹ️ <b>Manual Test Completed ({TARGET_POU})</b>\n"
+            f"Found <b>{len(current_all)}</b> batches.{err_text}"
+        )
 
     if current_all:
         save_state(current_all)
@@ -152,4 +158,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
