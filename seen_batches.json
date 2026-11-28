@@ -2,8 +2,8 @@
   "ICITSSITT__CHENNAI_147": {
     "pou": "CHENNAI",
     "course": "ICITSS - Information Technology",
-    "summary": "ICITSSITT__CHENNAI_147 | 6 | 08/12/2026 | 24/12/2026 | 7-30-AM to 1-30-PM | CHENNAI",
-    "seats": 6
+    "summary": "ICITSSITT__CHENNAI_147 | 5 | 08/12/2026 | 24/12/2026 | 7-30-AM to 1-30-PM | CHENNAI",
+    "seats": 5
   },
   "ICITSSITT__CHENNAI_148": {
     "pou": "CHENNAI",
@@ -14,7 +14,7 @@
   "ICITSSOC__CHENNAI_144": {
     "pou": "CHENNAI",
     "course": "ICITSS - Orientation Course",
-    "summary": "ICITSSOC__CHENNAI_144 | 46 | 08/12/2026 | 24/12/2026 | 7-0-PM to 1-30-PM | CHENNAI",
-    "seats": 46
+    "summary": "ICITSSOC__CHENNAI_144 | 45 | 08/12/2026 | 24/12/2026 | 7-0-PM to 1-30-PM | CHENNAI",
+    "seats": 45
   }
 }
