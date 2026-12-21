@@ -145,12 +145,6 @@ def main():
         for i in range(0, len(alerts), 6):
             body = "\n\n".join(alerts[i : i + 6])
             send_telegram(header + body + footer)
-    elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
-        err_text = f"\n\n⚠️ Errors:\n<code>{'; '.join(errors)}</code>" if errors else ""
-        send_telegram(
-            f"ℹ️ <b>Manual Test Completed ({TARGET_POU})</b>\n"
-            f"Found <b>{len(current_all)}</b> batches.{err_text}"
-        )
 
     if current_all:
         save_state(current_all)
