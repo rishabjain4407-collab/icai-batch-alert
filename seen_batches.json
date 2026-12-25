@@ -10,29 +10,5 @@
     "course": "ICITSS - Information Technology",
     "summary": "ICITSSITT__CHENNAI_149 | 0 | 28/12/2026 | 12/01/2027 | 1-45-PM to 7-45-PM | CHENNAI",
     "seats": 0
-  },
-  "ICITSSOC__CHENNAI_144": {
-    "pou": "CHENNAI",
-    "course": "ICITSS - Orientation Course",
-    "summary": "ICITSSOC__CHENNAI_144 | 0 | 18/01/2027 | 04/02/2027 | 7-0-AM to 1-30-PM | CHENNAI",
-    "seats": 0
-  },
-  "ICITSSOC__CHENNAI_145": {
-    "pou": "CHENNAI",
-    "course": "ICITSS - Orientation Course",
-    "summary": "ICITSSOC__CHENNAI_145 | 0 | 18/01/2027 | 04/02/2027 | 1-45-PM to 8-15-PM | CHENNAI",
-    "seats": 0
-  },
-  "ICITSSOC__CHENNAI_146": {
-    "pou": "CHENNAI",
-    "course": "ICITSS - Orientation Course",
-    "summary": "ICITSSOC__CHENNAI_146 | 0 | 18/01/2027 | 04/02/2027 | 7-0-AM to 1-30-PM | CHENNAI",
-    "seats": 0
-  },
-  "ICITSSOC__CHENNAI_147": {
-    "pou": "CHENNAI",
-    "course": "ICITSS - Orientation Course",
-    "summary": "ICITSSOC__CHENNAI_147 | 0 | 18/01/2027 | 04/02/2027 | 1-45-PM to 7-15-PM | CHENNAI",
-    "seats": 0
   }
 }
